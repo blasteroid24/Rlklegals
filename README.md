@@ -1,73 +1,27 @@
-# React + TypeScript + Vite
+# RLK Legals LLP — website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Single-page site for RLK Legals LLP, built with React 19, Vite 8, Tailwind CSS 4, Motion and Lenis.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev      # local dev server
+npm run build    # type-check + production build to dist/
+npm run lint
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Where things live
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- `src/data.ts` — all copy, contact details, practice areas, timeline and gallery captions.
+- `src/components/` — one file per section (Hero, Firm, Legacy, Practice, Founder/Forums, Gallery, Contact, Footer), plus the Bar Council disclaimer.
+- `src/components/motion.tsx` — the shared reveal animations (masked lines, fade-up, clip-path wipe, counters).
+- `src/index.css` — design tokens (ink & brass palette, fonts).
+- `public/images/` — WebP images at `<name>-<width>.webp`. Their widths and sizes are listed in `IMAGES` in `src/data.ts`.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Adding a photo
+
+Export WebP files at 640, 1280 and 1920px wide (only widths smaller than the original), name them `<name>-<width>.webp`, put them in `public/images/`, then add the entry to `IMAGES` (and to `GALLERY` if it belongs in the gallery).
+
+## Notes
+
+- The contact form has no backend. It opens the visitor's email app with the enquiry already filled in, addressed to `info@rlklegals.com`. To send it from the site instead, swap `onSubmit` in `Contact.tsx` for a form service (Formspree, EmailJS browser SDK, etc.).
+- Animations respect `prefers-reduced-motion`, which also turns off smooth scrolling.
